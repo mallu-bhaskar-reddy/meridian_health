@@ -1,4 +1,8 @@
 # Databricks notebook source
+# /// script
+# [tool.databricks.environment]
+# environment_version = "6"
+# ///
 # MAGIC %md
 # MAGIC # 00_setup: shared settings for every lab notebook
 # MAGIC Run this once per session with `%run ./00_setup` at the top of each chapter notebook.
@@ -28,3 +32,23 @@ print(f"Ready: catalog={CATALOG} schema={SCHEMA} RAW={RAW} WORK={WORK}")
 
 # Quick check that the datasets were uploaded
 display(dbutils.fs.ls(RAW))
+
+# COMMAND ----------
+
+expected = ["bad_records", "claims", "claims_csv", "claims_daily", "encounters", "feedback", "fhir",
+"fhir_multiline", "lab_results", "patients", "pharmacy", "reference", "streaming",
+"text", "vitals", "wide"]
+
+# COMMAND ----------
+
+found = sorted(f.name.rstrip("/") for f in dbutils.fs.ls(RAW))
+missing = [name for name in expected if name not in found]
+print("Found:", found)
+if missing:
+    raise FileNotFoundError(f"Upload incomplete, missing folders under {RAW}: {missing}")
+print("All 16 dataset folders are in place.")
+
+# COMMAND ----------
+
+# MAGIC %fs
+# MAGIC ls /Volumes/hc_dev/pyspark_lab/raw/claims
