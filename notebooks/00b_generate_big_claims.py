@@ -1,4 +1,8 @@
 # Databricks notebook source
+# /// script
+# [tool.databricks.environment]
+# environment_version = "6"
+# ///
 # MAGIC %md
 # MAGIC # 00b_generate_big_claims: a large, deliberately skewed claims table
 # MAGIC Builds `hc_dev.pyspark_lab.claims_big` with `spark.range`, so you can see partitions, shuffles, skew and spill
